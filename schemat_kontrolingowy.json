@@ -1,0 +1,246 @@
+{
+  "firma": "CineVision Sp. z o.o.",
+  "nip": "5831234567",
+  "opis": "Schemat kontrolingowy — firma handlowo-produkcyjna, branża filmowa",
+  "wersja": "2025-03",
+  "struktura": [
+    {
+      "poziom_1": { "kod": "PRO", "nazwa": "Produkcja filmowa" },
+      "poziom_2": [
+        {
+          "kod": "PRO-REZ", "nazwa": "Reżyseria i scenariusz",
+          "poziom_3": [
+            {
+              "kod": "PRO-REZ-HOR", "nazwa": "Projekt: Horyzont (film fabularny)",
+              "poziom_4": [
+                { "kod": "PRO-REZ-HOR-OSB", "nazwa": "Koszty osobowe — honoraria twórcze", "typ": "zmienny" },
+                { "kod": "PRO-REZ-HOR-USL", "nazwa": "Usługi zewnętrzne — korekta scenariusza", "typ": "zmienny" },
+                { "kod": "PRO-REZ-HOR-POD", "nazwa": "Koszty podróży i delegacji", "typ": "zmienny" }
+              ]
+            },
+            {
+              "kod": "PRO-REZ-CIE", "nazwa": "Projekt: Cień (serial dokumentalny)",
+              "poziom_4": [
+                { "kod": "PRO-REZ-CIE-OSB", "nazwa": "Koszty osobowe — honoraria twórcze", "typ": "zmienny" },
+                { "kod": "PRO-REZ-CIE-USL", "nazwa": "Usługi zewnętrzne — research i dokumentacja", "typ": "zmienny" },
+                { "kod": "PRO-REZ-CIE-POD", "nazwa": "Koszty podróży i delegacji", "typ": "zmienny" }
+              ]
+            }
+          ]
+        },
+        {
+          "kod": "PRO-TEC", "nazwa": "Technika i sprzęt filmowy",
+          "poziom_3": [
+            {
+              "kod": "PRO-TEC-HOR", "nazwa": "Technika — Projekt Horyzont",
+              "poziom_4": [
+                { "kod": "PRO-TEC-HOR-WYN", "nazwa": "Wynajem sprzętu (kamery, oświetlenie, dźwięk)", "typ": "zmienny" },
+                { "kod": "PRO-TEC-HOR-TRN", "nazwa": "Transport sprzętu i ekipy", "typ": "zmienny" },
+                { "kod": "PRO-TEC-HOR-MAT", "nazwa": "Materiały eksploatacyjne", "typ": "zmienny" }
+              ]
+            },
+            {
+              "kod": "PRO-TEC-CIE", "nazwa": "Technika — Projekt Cień",
+              "poziom_4": [
+                { "kod": "PRO-TEC-CIE-WYN", "nazwa": "Wynajem sprzętu (kamery, drony)", "typ": "zmienny" },
+                { "kod": "PRO-TEC-CIE-TRN", "nazwa": "Transport sprzętu i ekipy", "typ": "zmienny" },
+                { "kod": "PRO-TEC-CIE-MAT", "nazwa": "Materiały eksploatacyjne", "typ": "zmienny" }
+              ]
+            }
+          ]
+        },
+        {
+          "kod": "PRO-POST", "nazwa": "Post-produkcja",
+          "poziom_3": [
+            {
+              "kod": "PRO-POST-MON", "nazwa": "Montaż i edycja",
+              "poziom_4": [
+                { "kod": "PRO-POST-MON-LIC", "nazwa": "Licencje oprogramowania (Adobe, DaVinci)", "typ": "stały" },
+                { "kod": "PRO-POST-MON-OSB", "nazwa": "Koszty osobowe — montażyści", "typ": "zmienny" },
+                { "kod": "PRO-POST-MON-USL", "nazwa": "Usługi zewnętrzne — kolor grading, VFX", "typ": "zmienny" }
+              ]
+            },
+            {
+              "kod": "PRO-POST-DWK", "nazwa": "Dźwięk i muzyka",
+              "poziom_4": [
+                { "kod": "PRO-POST-DWK-KOM", "nazwa": "Kompozycja muzyki oryginalnej", "typ": "zmienny" },
+                { "kod": "PRO-POST-DWK-LIC", "nazwa": "Licencje muzyczne (sync rights)", "typ": "zmienny" },
+                { "kod": "PRO-POST-DWK-MIX", "nazwa": "Usługi — miks dźwięku i mastering", "typ": "zmienny" }
+              ]
+            }
+          ]
+        },
+        {
+          "kod": "PRO-PLN", "nazwa": "Plan zdjęciowy i logistyka",
+          "poziom_3": [
+            {
+              "kod": "PRO-PLN-CAT", "nazwa": "Catering i wyżywienie ekipy",
+              "poziom_4": [
+                { "kod": "PRO-PLN-CAT-KAT", "nazwa": "Usługi cateringowe na planie", "typ": "zmienny" },
+                { "kod": "PRO-PLN-CAT-ACO", "nazwa": "Zakwaterowanie ekipy (hotele)", "typ": "zmienny" }
+              ]
+            },
+            {
+              "kod": "PRO-PLN-LOK", "nazwa": "Lokacje i dekoracje",
+              "poziom_4": [
+                { "kod": "PRO-PLN-LOK-WYN", "nazwa": "Wynajem lokacji zdjęciowych", "typ": "zmienny" },
+                { "kod": "PRO-PLN-LOK-DEC", "nazwa": "Dekoracje i scenografia", "typ": "zmienny" },
+                { "kod": "PRO-PLN-LOK-KOS", "nazwa": "Kostiumy i charakteryzacja", "typ": "zmienny" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "poziom_1": { "kod": "DYS", "nazwa": "Dystrybucja i sprzedaż" },
+      "poziom_2": [
+        {
+          "kod": "DYS-KIN", "nazwa": "Dystrybucja kinowa",
+          "poziom_3": [
+            {
+              "kod": "DYS-KIN-PL", "nazwa": "Dystrybucja krajowa (PL)",
+              "poziom_4": [
+                { "kod": "DYS-KIN-PL-KOP", "nazwa": "Koszty kopii i DCP", "typ": "zmienny" },
+                { "kod": "DYS-KIN-PL-KOM", "nazwa": "Prowizje i opłaty dystrybucyjne", "typ": "zmienny" }
+              ]
+            },
+            {
+              "kod": "DYS-KIN-EXP", "nazwa": "Eksport i sprzedaż zagraniczna",
+              "poziom_4": [
+                { "kod": "DYS-KIN-EXP-TLM", "nazwa": "Tłumaczenia i napisy (subtitling)", "typ": "zmienny" },
+                { "kod": "DYS-KIN-EXP-TAR", "nazwa": "Opłaty targów i festiwali", "typ": "zmienny" },
+                { "kod": "DYS-KIN-EXP-AGE", "nazwa": "Prowizje agentów sprzedaży", "typ": "zmienny" }
+              ]
+            }
+          ]
+        },
+        {
+          "kod": "DYS-VOD", "nazwa": "Platformy VOD i streaming",
+          "poziom_3": [
+            {
+              "kod": "DYS-VOD-LIC", "nazwa": "Licencje SVOD / TVOD",
+              "poziom_4": [
+                { "kod": "DYS-VOD-LIC-NEF", "nazwa": "Przychód/koszt: Netflix, Prime, Disney+", "typ": "zmienny" },
+                { "kod": "DYS-VOD-LIC-LOK", "nazwa": "Platformy lokalne (Player, Canal+)", "typ": "zmienny" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "poziom_1": { "kod": "MAR", "nazwa": "Marketing i promocja" },
+      "poziom_2": [
+        {
+          "kod": "MAR-KAM", "nazwa": "Kampanie reklamowe",
+          "poziom_3": [
+            {
+              "kod": "MAR-KAM-DIG", "nazwa": "Digital marketing",
+              "poziom_4": [
+                { "kod": "MAR-KAM-DIG-SME", "nazwa": "Social media — reklamy płatne", "typ": "zmienny" },
+                { "kod": "MAR-KAM-DIG-SEO", "nazwa": "SEO i content marketing", "typ": "stały" },
+                { "kod": "MAR-KAM-DIG-INF", "nazwa": "Influencer marketing", "typ": "zmienny" }
+              ]
+            },
+            {
+              "kod": "MAR-KAM-OOH", "nazwa": "Reklama zewnętrzna i tradycyjna",
+              "poziom_4": [
+                { "kod": "MAR-KAM-OOH-PLK", "nazwa": "Billboardy i plakaty", "typ": "zmienny" },
+                { "kod": "MAR-KAM-OOH-PRE", "nazwa": "Materiały prasowe i EPK", "typ": "zmienny" }
+              ]
+            }
+          ]
+        },
+        {
+          "kod": "MAR-EVE", "nazwa": "Eventy i festiwale filmowe",
+          "poziom_3": [
+            {
+              "kod": "MAR-EVE-FES", "nazwa": "Udział w festiwalach",
+              "poziom_4": [
+                { "kod": "MAR-EVE-FES-AKR", "nazwa": "Akredytacje i zgłoszenia", "typ": "zmienny" },
+                { "kod": "MAR-EVE-FES-POD", "nazwa": "Podróże i zakwaterowanie — zespół festiwalowy", "typ": "zmienny" }
+              ]
+            },
+            {
+              "kod": "MAR-EVE-PRE", "nazwa": "Premiery i pokazy specjalne",
+              "poziom_4": [
+                { "kod": "MAR-EVE-PRE-ORG", "nazwa": "Organizacja premiery (wynajem sali, catering)", "typ": "zmienny" },
+                { "kod": "MAR-EVE-PRE-PR", "nazwa": "Usługi PR i obsługa medialna", "typ": "zmienny" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "poziom_1": { "kod": "ADM", "nazwa": "Administracja i zarząd" },
+      "poziom_2": [
+        {
+          "kod": "ADM-FIN", "nazwa": "Finanse i controlling",
+          "poziom_3": [
+            {
+              "kod": "ADM-FIN-KSG", "nazwa": "Księgowość i rachunkowość",
+              "poziom_4": [
+                { "kod": "ADM-FIN-KSG-BIU", "nazwa": "Usługi biura rachunkowego", "typ": "stały" },
+                { "kod": "ADM-FIN-KSG-AUD", "nazwa": "Audyt i rewizja finansowa", "typ": "stały" },
+                { "kod": "ADM-FIN-KSG-POD", "nazwa": "Doradztwo podatkowe i prawne", "typ": "stały" }
+              ]
+            },
+            {
+              "kod": "ADM-FIN-UBZ", "nazwa": "Ubezpieczenia",
+              "poziom_4": [
+                { "kod": "ADM-FIN-UBZ-PRO", "nazwa": "Ubezpieczenie produkcji (All Risk Production)", "typ": "stały" },
+                { "kod": "ADM-FIN-UBZ-OC", "nazwa": "OC działalności i D&O", "typ": "stały" }
+              ]
+            }
+          ]
+        },
+        {
+          "kod": "ADM-HR", "nazwa": "Kadry i płace",
+          "poziom_3": [
+            {
+              "kod": "ADM-HR-PLA", "nazwa": "Wynagrodzenia stałe",
+              "poziom_4": [
+                { "kod": "ADM-HR-PLA-ZAR", "nazwa": "Wynagrodzenia pracowników etatowych", "typ": "stały" },
+                { "kod": "ADM-HR-PLA-ZUS", "nazwa": "Składki ZUS pracodawcy", "typ": "stały" }
+              ]
+            }
+          ]
+        },
+        {
+          "kod": "ADM-IT", "nazwa": "IT i infrastruktura",
+          "poziom_3": [
+            {
+              "kod": "ADM-IT-SYS", "nazwa": "Systemy i oprogramowanie",
+              "poziom_4": [
+                { "kod": "ADM-IT-SYS-ERP", "nazwa": "Licencja i utrzymanie systemu ERP", "typ": "stały" },
+                { "kod": "ADM-IT-SYS-CLD", "nazwa": "Usługi chmurowe (storage, render farm)", "typ": "zmienny" },
+                { "kod": "ADM-IT-SYS-SEK", "nazwa": "Bezpieczeństwo IT i backup", "typ": "stały" }
+              ]
+            },
+            {
+              "kod": "ADM-IT-SPR", "nazwa": "Sprzęt i infrastruktura",
+              "poziom_4": [
+                { "kod": "ADM-IT-SPR-AMO", "nazwa": "Amortyzacja sprzętu komputerowego", "typ": "stały" },
+                { "kod": "ADM-IT-SPR-SER", "nazwa": "Serwis i naprawy sprzętu", "typ": "zmienny" }
+              ]
+            }
+          ]
+        },
+        {
+          "kod": "ADM-BIU", "nazwa": "Biuro i koszty ogólne",
+          "poziom_3": [
+            {
+              "kod": "ADM-BIU-NAJ", "nazwa": "Wynajem i media",
+              "poziom_4": [
+                { "kod": "ADM-BIU-NAJ-CZY", "nazwa": "Czynsz biura i studia", "typ": "stały" },
+                { "kod": "ADM-BIU-NAJ-MED", "nazwa": "Media (prąd, internet, telefon)", "typ": "stały" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

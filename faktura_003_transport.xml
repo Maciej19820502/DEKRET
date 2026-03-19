@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns="http://crd.gov.pl/wzor/2023/06/29/12648/"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://crd.gov.pl/wzor/2023/06/29/12648/">
+
+  <Naglowek>
+    <KodFormularza kodSystemowy="FA (2)" wersjaSchemy="1-0E">FA</KodFormularza>
+    <WariantFormularza>2</WariantFormularza>
+    <DataWytworzeniaFa>2025-03-06T14:45:00</DataWytworzeniaFa>
+    <NazwaSystemu>Comarch ERP XL</NazwaSystemu>
+  </Naglowek>
+
+  <Podmiot1>
+    <DaneIdentyfikacyjne>
+      <NIP>9471234098</NIP>
+      <Nazwa>FilmTrans Logistyka Sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Spedycyjna 5</AdresL1>
+      <AdresL2>93-231 Łódź</AdresL2>
+    </Adres>
+    <DaneKontaktowe>
+      <Email>faktury@filmtrans.pl</Email>
+      <Telefon>+48 42 345 67 89</Telefon>
+    </DaneKontaktowe>
+  </Podmiot1>
+
+  <Podmiot2>
+    <DaneIdentyfikacyjne>
+      <NIP>5831234567</NIP>
+      <Nazwa>CineVision Sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Filmowa 12</AdresL1>
+      <AdresL2>80-001 Gdańsk</AdresL2>
+    </Adres>
+  </Podmiot2>
+
+  <Fa>
+    <KodWaluty>PLN</KodWaluty>
+    <P_1>2025-03-06</P_1>
+    <P_2>FT/03/2025/198</P_2>
+    <P_6>2025-03-20</P_6>
+    <P_13_1>6850.00</P_13_1>
+    <P_14_1>1575.50</P_14_1>
+    <P_15>8425.50</P_15>
+
+    <FaWiersz>
+      <NrWierszaFa>1</NrWierszaFa>
+      <P_7>Transport sprzętu filmowego — Gdańsk → Łódź (plan zdjęciowy HORYZONT): kamera ARRI Alexa Mini LF, oświetlenie LED, sprzęt dźwiękowy, furgon 3,5t, 02.03.2025</P_7>
+      <P_8A>kurs</P_8A>
+      <P_8B>1</P_8B>
+      <P_9A>2800.00</P_9A>
+      <P_11>2800.00</P_11>
+      <P_12>23</P_12>
+      <!-- MPK docelowy: PRO-TEC-HOR-TRN -->
+    </FaWiersz>
+
+    <FaWiersz>
+      <NrWierszaFa>2</NrWierszaFa>
+      <P_7>Transport sprzętu filmowego powrotny — Łódź → Gdańsk, po zakończeniu zdjęć, 05.03.2025</P_7>
+      <P_8A>kurs</P_8A>
+      <P_8B>1</P_8B>
+      <P_9A>2800.00</P_9A>
+      <P_11>2800.00</P_11>
+      <P_12>23</P_12>
+      <!-- MPK docelowy: PRO-TEC-HOR-TRN -->
+    </FaWiersz>
+
+    <FaWiersz>
+      <NrWierszaFa>3</NrWierszaFa>
+      <P_7>Ubezpieczenie ładunku w transporcie (All Risk, wartość sprzętu 850 000 PLN) — 2 kursy</P_7>
+      <P_8A>polisa</P_8A>
+      <P_8B>2</P_8B>
+      <P_9A>625.00</P_9A>
+      <P_11>1250.00</P_11>
+      <P_12>23</P_12>
+      <!-- MPK docelowy: PRO-TEC-HOR-TRN -->
+    </FaWiersz>
+
+    <Adnotacje>
+      <P_16>2</P_16>
+      <P_17>2</P_17>
+      <P_18>2</P_18>
+      <P_19>2</P_19>
+      <P_22>2</P_22>
+      <P_23>2</P_23>
+    </Adnotacje>
+
+    <RodzajFaktury>VAT</RodzajFaktury>
+  </Fa>
+
+</Faktura>

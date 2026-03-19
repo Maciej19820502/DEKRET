@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns="http://crd.gov.pl/wzor/2023/06/29/12648/"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://crd.gov.pl/wzor/2023/06/29/12648/">
+
+  <Naglowek>
+    <KodFormularza kodSystemowy="FA (2)" wersjaSchemy="1-0E">FA</KodFormularza>
+    <WariantFormularza>2</WariantFormularza>
+    <DataWytworzeniaFa>2025-03-05T08:30:00</DataWytworzeniaFa>
+    <NazwaSystemu>Optima ERP v.2024</NazwaSystemu>
+  </Naglowek>
+
+  <Podmiot1>
+    <DaneIdentyfikacyjne>
+      <NIP>7811098432</NIP>
+      <Nazwa>Smaczny Plan Catering Sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Kucharska 18</AdresL1>
+      <AdresL2>60-001 Poznań</AdresL2>
+    </Adres>
+    <DaneKontaktowe>
+      <Email>faktury@smacznyplan.pl</Email>
+      <Telefon>+48 61 234 56 78</Telefon>
+    </DaneKontaktowe>
+  </Podmiot1>
+
+  <Podmiot2>
+    <DaneIdentyfikacyjne>
+      <NIP>5831234567</NIP>
+      <Nazwa>CineVision Sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Filmowa 12</AdresL1>
+      <AdresL2>80-001 Gdańsk</AdresL2>
+    </Adres>
+  </Podmiot2>
+
+  <Fa>
+    <KodWaluty>PLN</KodWaluty>
+    <P_1>2025-03-05</P_1>
+    <P_2>FV/2025/03/0047</P_2>
+    <P_6>2025-03-20</P_6>
+    <P_13_1>14200.00</P_13_1>
+    <P_14_1>3266.00</P_14_1>
+    <P_15>17466.00</P_15>
+
+    <FaWiersz>
+      <NrWierszaFa>1</NrWierszaFa>
+      <P_7>Usługi cateringowe na planie filmowym — projekt HORYZONT, zdjęcia Łódź 03.03–05.03.2025, 45 osób × 3 dni</P_7>
+      <P_8A>komplet</P_8A>
+      <P_8B>1</P_8B>
+      <P_9A>9500.00</P_9A>
+      <P_11>9500.00</P_11>
+      <P_12>23</P_12>
+      <!-- MPK docelowy: PRO-PLN-CAT-KAT -->
+    </FaWiersz>
+
+    <FaWiersz>
+      <NrWierszaFa>2</NrWierszaFa>
+      <P_7>Wynajem serwisowego wyposażenia cateringowego (podgrzewacze, namioty, stoły) — 3 dni</P_7>
+      <P_8A>szt.</P_8A>
+      <P_8B>3</P_8B>
+      <P_9A>900.00</P_9A>
+      <P_11>2700.00</P_11>
+      <P_12>23</P_12>
+      <!-- MPK docelowy: PRO-PLN-CAT-KAT -->
+    </FaWiersz>
+
+    <FaWiersz>
+      <NrWierszaFa>3</NrWierszaFa>
+      <P_7>Transport i logistyka cateringu — dojazd na plan (Łódź, lokacja ul. Piotrkowska 88)</P_7>
+      <P_8A>usługa</P_8A>
+      <P_8B>1</P_8B>
+      <P_9A>2000.00</P_9A>
+      <P_11>2000.00</P_11>
+      <P_12>23</P_12>
+      <!-- MPK docelowy: PRO-PLN-CAT-KAT -->
+    </FaWiersz>
+
+    <Adnotacje>
+      <P_16>2</P_16>
+      <P_17>2</P_17>
+      <P_18>2</P_18>
+      <P_19>2</P_19>
+      <P_22>2</P_22>
+      <P_23>2</P_23>
+    </Adnotacje>
+
+    <RodzajFaktury>VAT</RodzajFaktury>
+  </Fa>
+
+</Faktura>

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEKRET - Dekretacja kontrolingowa faktur KSeF</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #242836;
+      --border: #2e3345;
+      --text: #e4e6f0;
+      --text-dim: #8b8fa3;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --success: #00b894;
+      --warning: #fdcb6e;
+      --danger: #e17055;
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header .subtitle {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .api-key-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .api-key-section label {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .api-key-section input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 13px;
+      width: 300px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .api-key-section input:focus {
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 48px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: var(--surface);
+      position: relative;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--accent);
+      background: var(--surface2);
+    }
+
+    .upload-zone .icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.6;
+    }
+
+    .upload-zone p {
+      color: var(--text-dim);
+      font-size: 15px;
+    }
+
+    .upload-zone .hint {
+      font-size: 12px;
+      margin-top: 8px;
+      color: var(--text-dim);
+      opacity: 0.6;
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Invoice panel */
+    .invoice-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 24px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .invoice-panel.visible { display: block; }
+
+    .invoice-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .invoice-header .inv-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .invoice-header .inv-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      font-size: 13px;
+    }
+
+    .meta-item .label {
+      color: var(--text-dim);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .meta-item .value {
+      font-weight: 600;
+    }
+
+    .parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .party {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .party .role {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .party .name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .party .nip {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    /* Line items */
+    .lines-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .lines-table th {
+      background: var(--bg);
+      padding: 10px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .lines-table td {
+      padding: 12px 16px;
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .lines-table td.desc {
+      max-width: 400px;
+    }
+
+    .lines-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .lines-table th.num {
+      text-align: right;
+    }
+
+    /* Classify button */
+    .actions {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    /* Results panel */
+    .results-panel {
+      margin-top: 24px;
+      display: none;
+    }
+
+    .results-panel.visible { display: block; }
+
+    .results-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .result-card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+
+    .result-card-header .pos-nr {
+      font-size: 12px;
+      color: var(--accent-light);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .result-card-header .pos-desc {
+      font-size: 14px;
+    }
+
+    .proposals {
+      padding: 12px 20px;
+    }
+
+    .proposal {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .proposal:last-child { border-bottom: none; }
+
+    .proposal:hover {
+      background: var(--surface2);
+      margin: 0 -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .proposal.selected {
+      background: rgba(108, 92, 231, 0.1);
+      margin: 0 -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .proposal-radio {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+
+    .proposal.selected .proposal-radio {
+      border-color: var(--accent);
+    }
+
+    .proposal.selected .proposal-radio::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .proposal-content { flex: 1; }
+
+    .proposal-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .proposal-code {
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: var(--accent-light);
+    }
+
+    .proposal-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .proposal-prob {
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .prob-bar {
+      width: 60px;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+
+    .prob-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.5s;
+    }
+
+    .prob-fill.high { background: var(--success); }
+    .prob-fill.medium { background: var(--warning); }
+    .prob-fill.low { background: var(--danger); }
+
+    .prob-text {
+      font-size: 11px;
+      text-align: right;
+      color: var(--text-dim);
+    }
+
+    .proposal-reason {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    /* Loading */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 23, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .loading-overlay.visible { display: flex; }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-text {
+      color: var(--text-dim);
+      font-size: 15px;
+    }
+
+    /* Export section */
+    .export-section {
+      margin-top: 24px;
+      display: none;
+      text-align: right;
+    }
+
+    .export-section.visible { display: block; }
+
+    /* Summary table */
+    .summary-panel {
+      margin-top: 24px;
+      display: none;
+    }
+
+    .summary-panel.visible { display: block; }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .summary-table th {
+      background: var(--surface2);
+      padding: 12px 16px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .summary-table td {
+      padding: 10px 16px;
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-table .code {
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      color: var(--accent-light);
+      font-weight: 600;
+    }
+
+    .summary-table .amount {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-table th.amount { text-align: right; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--danger);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 2000;
+      display: none;
+      max-width: 400px;
+    }
+
+    .toast.visible { display: block; }
+
+    @media (max-width: 768px) {
+      .container { padding: 16px; }
+      .parties { grid-template-columns: 1fr; }
+      .header { flex-direction: column; gap: 12px; }
+      .api-key-section input { width: 100%; }
+      .api-key-section { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <h1>DEKRET</h1>
+      <div class="subtitle">Dekretacja kontrolingowa faktur KSeF z AI</div>
+    </div>
+    <div class="api-key-section">
+      <label>Klucz API Anthropic:</label>
+      <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off">
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Upload zone -->
+    <div class="upload-zone" id="uploadZone">
+      <div class="icon">&#128196;</div>
+      <p>Przeciagnij fakture KSeF (XML) lub kliknij, aby wybrac plik</p>
+      <div class="hint">Akceptowany format: XML zgodny ze schematem FA (2) KSeF</div>
+      <input type="file" id="fileInput" accept=".xml">
+    </div>
+
+    <!-- Invoice panel -->
+    <div class="invoice-panel" id="invoicePanel">
+      <div class="invoice-header">
+        <div>
+          <div class="inv-title" id="invTitle"></div>
+        </div>
+        <div class="inv-meta">
+          <div class="meta-item">
+            <span class="label">Data wystawienia</span>
+            <span class="value" id="invDate"></span>
+          </div>
+          <div class="meta-item">
+            <span class="label">Termin platnosci</span>
+            <span class="value" id="invDue"></span>
+          </div>
+          <div class="meta-item">
+            <span class="label">Netto</span>
+            <span class="value" id="invNetto"></span>
+          </div>
+          <div class="meta-item">
+            <span class="label">VAT</span>
+            <span class="value" id="invVat"></span>
+          </div>
+          <div class="meta-item">
+            <span class="label">Brutto</span>
+            <span class="value" id="invBrutto"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="parties">
+        <div class="party">
+          <div class="role">Sprzedawca</div>
+          <div class="name" id="sellerName"></div>
+          <div class="nip" id="sellerNip"></div>
+        </div>
+        <div class="party">
+          <div class="role">Nabywca</div>
+          <div class="name" id="buyerName"></div>
+          <div class="nip" id="buyerNip"></div>
+        </div>
+      </div>
+
+      <table class="lines-table">
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th>Opis</th>
+            <th class="num">Ilosc</th>
+            <th class="num">J.m.</th>
+            <th class="num">Cena jedn.</th>
+            <th class="num">Wartosc netto</th>
+            <th class="num">VAT %</th>
+          </tr>
+        </thead>
+        <tbody id="linesBody"></tbody>
+      </table>
+
+      <div class="actions">
+        <button class="btn btn-secondary" id="btnReset">Nowa faktura</button>
+        <button class="btn btn-primary" id="btnClassify">Zaproponuj dekret kontrolingowy</button>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="results-panel" id="resultsPanel">
+      <div class="results-title">Propozycje dekretu kontrolingowego</div>
+      <div id="resultsContainer"></div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-panel" id="summaryPanel">
+      <div class="results-title">Podsumowanie wybranego dekretu</div>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Opis pozycji</th>
+            <th>Konto kontrolingowe</th>
+            <th>Nazwa konta</th>
+            <th class="amount">Kwota netto</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Export -->
+    <div class="export-section" id="exportSection">
+      <button class="btn btn-primary" id="btnExport">Eksportuj dekret do CSV</button>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Analizuje fakture i proponuje dekret kontrolingowy...</div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // State
+    let currentFaktura = null;
+    let classificationResult = null;
+    let selectedAccounts = {};
+
+    // DOM
+    const $ = (s) => document.querySelector(s);
+    const fileInput = $("#fileInput");
+    const uploadZone = $("#uploadZone");
+    const invoicePanel = $("#invoicePanel");
+    const resultsPanel = $("#resultsPanel");
+    const summaryPanel = $("#summaryPanel");
+    const exportSection = $("#exportSection");
+    const loadingOverlay = $("#loadingOverlay");
+    const toast = $("#toast");
+
+    // API key persistence
+    const savedKey = localStorage.getItem("anthropic_api_key");
+    if (savedKey) $("#apiKey").value = savedKey;
+    $("#apiKey").addEventListener("change", () => {
+      localStorage.setItem("anthropic_api_key", $("#apiKey").value);
+    });
+
+    // File upload
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files[0]) uploadFile(e.target.files[0]);
+    });
+
+    uploadZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadZone.classList.add("dragover");
+    });
+
+    uploadZone.addEventListener("dragleave", () => {
+      uploadZone.classList.remove("dragover");
+    });
+
+    uploadZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove("dragover");
+      if (e.dataTransfer.files[0]) uploadFile(e.dataTransfer.files[0]);
+    });
+
+    async function uploadFile(file) {
+      const formData = new FormData();
+      formData.append("faktura", file);
+
+      try {
+        const res = await fetch("/api/parse", { method: "POST", body: formData });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+        currentFaktura = data.faktura;
+        renderInvoice();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function renderInvoice() {
+      const f = currentFaktura;
+      $("#invTitle").textContent = `Faktura ${f.nrFaktury}`;
+      $("#invDate").textContent = f.dataWystawienia;
+      $("#invDue").textContent = f.terminPlatnosci;
+      $("#invNetto").textContent = `${formatMoney(f.nettoRazem)} ${f.waluta}`;
+      $("#invVat").textContent = `${formatMoney(f.vatRazem)} ${f.waluta}`;
+      $("#invBrutto").textContent = `${formatMoney(f.bruttoRazem)} ${f.waluta}`;
+      $("#sellerName").textContent = f.sprzedawca.nazwa;
+      $("#sellerNip").textContent = `NIP: ${f.sprzedawca.nip}`;
+      $("#buyerName").textContent = f.nabywca.nazwa;
+      $("#buyerNip").textContent = `NIP: ${f.nabywca.nip}`;
+
+      const tbody = $("#linesBody");
+      tbody.innerHTML = "";
+      for (const p of f.pozycje) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${p.nr}</td>
+          <td class="desc">${p.opis}</td>
+          <td class="num">${p.ilosc}</td>
+          <td class="num">${p.jm}</td>
+          <td class="num">${formatMoney(p.cenaJedn)}</td>
+          <td class="num">${formatMoney(p.wartosc)}</td>
+          <td class="num">${p.stawkaVat}%</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      invoicePanel.classList.add("visible");
+      resultsPanel.classList.remove("visible");
+      summaryPanel.classList.remove("visible");
+      exportSection.classList.remove("visible");
+      selectedAccounts = {};
+    }
+
+    // Classify
+    $("#btnClassify").addEventListener("click", async () => {
+      const apiKey = $("#apiKey").value.trim();
+      if (!apiKey) {
+        showToast("Wprowadz klucz API Anthropic w prawym gornym rogu");
+        return;
+      }
+
+      loadingOverlay.classList.add("visible");
+      $("#btnClassify").disabled = true;
+
+      try {
+        const res = await fetch("/api/classify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ faktura: currentFaktura, apiKey }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+        classificationResult = data.result;
+        renderResults();
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        loadingOverlay.classList.remove("visible");
+        $("#btnClassify").disabled = false;
+      }
+    });
+
+    function renderResults() {
+      const container = $("#resultsContainer");
+      container.innerHTML = "";
+      selectedAccounts = {};
+
+      for (const poz of classificationResult.pozycje) {
+        const card = document.createElement("div");
+        card.className = "result-card";
+
+        const fakturaPoz = currentFaktura.pozycje.find((p) => String(p.nr) === String(poz.nr));
+        const kwota = fakturaPoz ? fakturaPoz.wartosc : "";
+
+        card.innerHTML = `
+          <div class="result-card-header">
+            <div class="pos-nr">Pozycja ${poz.nr} | ${formatMoney(kwota)} PLN netto</div>
+            <div class="pos-desc">${poz.opis_pozycji}</div>
+          </div>
+          <div class="proposals" data-poz="${poz.nr}"></div>
+        `;
+
+        const proposalsDiv = card.querySelector(".proposals");
+
+        poz.propozycje.forEach((prop, idx) => {
+          const probClass =
+            prop.prawdopodobienstwo >= 70 ? "high" : prop.prawdopodobienstwo >= 40 ? "medium" : "low";
+
+          const propEl = document.createElement("div");
+          propEl.className = "proposal" + (idx === 0 ? " selected" : "");
+          propEl.dataset.code = prop.kod;
+          propEl.dataset.name = prop.nazwa;
+          propEl.dataset.poz = poz.nr;
+
+          propEl.innerHTML = `
+            <div class="proposal-radio"></div>
+            <div class="proposal-content">
+              <div class="proposal-top">
+                <span class="proposal-code">${prop.kod}</span>
+                <span class="proposal-name">${prop.nazwa}</span>
+              </div>
+              <div class="proposal-reason">${prop.uzasadnienie}</div>
+            </div>
+            <div class="proposal-prob">
+              <div class="prob-bar"><div class="prob-fill ${probClass}" style="width:${prop.prawdopodobienstwo}%"></div></div>
+              <div class="prob-text">${prop.prawdopodobienstwo}%</div>
+            </div>
+          `;
+
+          propEl.addEventListener("click", () => {
+            proposalsDiv.querySelectorAll(".proposal").forEach((p) => p.classList.remove("selected"));
+            propEl.classList.add("selected");
+            selectedAccounts[poz.nr] = { kod: prop.kod, nazwa: prop.nazwa };
+            updateSummary();
+          });
+
+          proposalsDiv.appendChild(propEl);
+
+          // Auto-select first proposal
+          if (idx === 0) {
+            selectedAccounts[poz.nr] = { kod: prop.kod, nazwa: prop.nazwa };
+          }
+        });
+
+        container.appendChild(card);
+      }
+
+      resultsPanel.classList.add("visible");
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const tbody = $("#summaryBody");
+      tbody.innerHTML = "";
+
+      for (const poz of classificationResult.pozycje) {
+        const sel = selectedAccounts[poz.nr];
+        if (!sel) continue;
+
+        const fakturaPoz = currentFaktura.pozycje.find((p) => String(p.nr) === String(poz.nr));
+        const kwota = fakturaPoz ? fakturaPoz.wartosc : "";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${poz.nr}</td>
+          <td>${poz.opis_pozycji}</td>
+          <td class="code">${sel.kod}</td>
+          <td>${sel.nazwa}</td>
+          <td class="amount">${formatMoney(kwota)} PLN</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      summaryPanel.classList.add("visible");
+      exportSection.classList.add("visible");
+    }
+
+    // Export CSV
+    $("#btnExport").addEventListener("click", () => {
+      const BOM = "\uFEFF";
+      let csv = BOM + "Nr pozycji;Opis;Kod konta;Nazwa konta;Kwota netto PLN\n";
+
+      for (const poz of classificationResult.pozycje) {
+        const sel = selectedAccounts[poz.nr];
+        if (!sel) continue;
+        const fakturaPoz = currentFaktura.pozycje.find((p) => String(p.nr) === String(poz.nr));
+        const kwota = fakturaPoz ? fakturaPoz.wartosc : "";
+        csv += `${poz.nr};"${poz.opis_pozycji}";"${sel.kod}";"${sel.nazwa}";${kwota}\n`;
+      }
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `dekret_${currentFaktura.nrFaktury.replace(/\//g, "_")}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Reset
+    $("#btnReset").addEventListener("click", () => {
+      currentFaktura = null;
+      classificationResult = null;
+      selectedAccounts = {};
+      invoicePanel.classList.remove("visible");
+      resultsPanel.classList.remove("visible");
+      summaryPanel.classList.remove("visible");
+      exportSection.classList.remove("visible");
+      fileInput.value = "";
+    });
+
+    // Utils
+    function formatMoney(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return val;
+      return num.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 5000);
+    }
+  </script>
+
+</body>
+</html>
